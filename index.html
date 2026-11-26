@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>XX8 - Đăng Ký, Đăng Nhập Trang Chủ</title>
+    <!-- Thư viện Icon miễn phí FontAwesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+       <!-- HEADER -->
+<header class="top-header">
+    <button class="header-btn menu-btn" id="menuBtn" aria-label="Menu">
+        <img src="images/icon_dt_cbl.webp" alt="Menu">
+    </button>
+
+    <div class="logo-box">
+        <img src="images/logo.webp" alt="Logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div class="logo-fallback">
+            <span class="brand-red">XX8</span>
+            <span class="divider">|</span>
+            <span class="brand-vip">ABC VIP</span>
+        </div>
+    </div>
+
+    <button class="header-btn vip-btn" aria-label="VIP">
+        <img src="images/icon_topnav_vip.webp" alt="VIP">
+    </button>
+</header>
+
+        <!-- BANNER SLIDER (VÒNG LẶP 6 HÌNH ẢNH) -->
+        <section class="banner-section">
+            <div class="slider-viewport" id="sliderViewport">
+                <div class="slider-track" id="sliderTrack">
+                    <!-- 6 Banner chính: Thay ảnh trong thư mục images/ -->
+                    <div class="slide">
+                        <img src="images/banner1.webp" alt="Banner 1" onerror="this.src='https://placehold.co/960x400/e53955/ffffff?text=BANNER+1'">
+                    </div>
+                    <div class="slide">
+                        <img src="images/banner2.webp" alt="Banner 2" onerror="this.src='https://placehold.co/960x400/d81b60/ffffff?text=BANNER+2'">
+                    </div>
+                    <div class="slide">
+                        <img src="images/banner3.webp" alt="Banner 3" onerror="this.src='https://placehold.co/960x400/f4511e/ffffff?text=BANNER+3'">
+                    </div>
+                    <div class="slide">
+                        <img src="images/banner4.webp" alt="Banner 4" onerror="this.src='https://placehold.co/960x400/c62828/ffffff?text=BANNER+4'">
+                    </div>
+                    <div class="slide">
+                        <img src="images/banner5.webp" alt="Banner 5" onerror="this.src='https://placehold.co/960x400/ad1457/ffffff?text=BANNER+5'">
+                    </div>
+                    <div class="slide">
+                        <img src="images/banner6.webp" alt="Banner 6" onerror="this.src='https://placehold.co/960x400/e65100/ffffff?text=BANNER+6'">
+                    </div>
+                </div>
+                <div class="slider-dots" id="sliderDots"></div>
+            </div>
+        </section>
+
+        <!-- THANH THÔNG BÁO CHẠY CHỮ -->
+        <section class="notice-bar">
+            <i class="fa-solid fa-bullhorn notice-icon"></i>
+            <div class="marquee-wrap">
+                <div class="marquee-text">
+                    Chúc mừng thành viên thắng lớn: 1. [*****t0309] Thắng 128,500K &nbsp;&nbsp;•&nbsp;&nbsp; 2. [*****h8821] Nổ hũ 88,888K &nbsp;&nbsp;•&nbsp;&nbsp; Bảo mật tài khoản tuyệt đối 100%!
+                </div>
+            </div>
+            <button class="notice-badge">
+                <span class="hot-pill">HOT</span>
+                <span>Thông báo</span>
+                <span class="red-dot"></span>
+            </button>
+        </section>
+
+        <!-- KHU VỰC ĐĂNG NHẬP / ĐĂNG KÝ & TIỆN ÍCH NHANH -->
+        <section class="action-bar">
+            <div class="auth-buttons">
+                <button class="btn-outline" onclick="openModal('login')">Đăng Nhập</button>
+                <button class="btn-primary" onclick="openModal('register')">Đăng Ký</button>
+            </div>
+            <div class="quick-links">
+                <a href="#" class="quick-item">
+                    <span class="green-tag">88%</span>
+                    <i class="fa-solid fa-piggy-bank"></i>
+                    <span>Sinh Lời</span>
+                </a>
+                <a href="#" class="quick-item">
+                    <span class="green-tag">+200K</span>
+                    <i class="fa-solid fa-users"></i>
+                    <span>Mời Bạn</span>
+                </a>
+                <a href="#" class="quick-item">
+                    <i class="fa-solid fa-store"></i>
+                    <span>Đại Lý</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- NỘI DUNG CHÍNH: DANH MỤC TRÁI + LƯỚI GAME PHẢI -->
+        <main class="main-content">
+            <!-- Cột danh mục bên trái -->
+<aside class="sidebar" id="categorySidebar">
+    <button class="cat-item active" data-category="hot">
+        <img src="images/hot.webp" alt="HOT" class="cat-img">
+        <span>HOT</span>
+    </button>
+    <button class="cat-item" data-category="nohu">
+        <img src="images/slot.webp" alt="NỔ HŨ" class="cat-img">
+        <span>NỔ HŨ</span>
+    </button>
+    <button class="cat-item" data-category="casino">
+        <img src="images/casino.webp" alt="CASINO" class="cat-img">
+        <span>CASINO</span>
+    </button>
+    <button class="cat-item" data-category="blockchain">
+        <img src="images/block.webp" alt="BLOCKCHAIN" class="cat-img">
+        <span>BLOCKCHAIN</span>
+    </button>
+    <button class="cat-item" data-category="gamebai">
+        <img src="images/gamebai.webp" alt="GAME BÀI" class="cat-img">
+        <span>GAME BÀI</span>
+    </button>
+    <button class="cat-item" data-category="thethao">
+        <img src="images/thethao.webp" alt="THỂ THAO" class="cat-img">
+        <span>THỂ THAO</span>
+    </button>
+    <button class="cat-item" data-category="banca">
+        <img src="images/banca.webp" alt="BẮN CÁ" class="cat-img">
+        <span>BẮN CÁ</span>
+    </button>
+    <button class="cat-item" data-category="daga">
+        <img src="images/daga.webp" alt="ĐÁ GÀ" class="cat-img">
+        <span>ĐÁ GÀ</span>
+    </button>
+    <button class="cat-item" data-category="esport">
+        <img src="images/esport.webp" alt="E-SPORT" class="cat-img">
+        <span>E-SPORT</span>
+    </button>
+    <button class="cat-item" data-category="lottery">
+        <img src="images/lotterry.webp" alt="XỔ SỐ" class="cat-img">
+        <span>XỔ SỐ</span>
+    </button>
+</aside>
+
+            <!-- Khu vực hiển thị game bên phải -->
+            <section class="game-panel">
+                <div class="sub-tabs" id="subTabs">
+                    <button class="sub-tab active" data-filter="all">
+                        <i class="fa-solid fa-fire"></i> HOT
+                    </button>
+                    <button class="sub-tab" data-filter="history">Lịch Sử</button>
+                    <button class="sub-tab" data-filter="favorite">Yêu Thích</button>
+                </div>
+
+                <!-- Danh sách game được render từ script.js -->
+                <div class="game-grid" id="gameGrid"></div>
+            </section>
+        </main>
+
+        <!-- BANNER NỔI GÓC PHẢI DƯỚI -->
+<div class="floating-promo" id="floatingPromo">
+    <button class="close-promo" onclick="document.getElementById('floatingPromo').remove()" aria-label="Đóng">
+        <i class="fa-solid fa-xmark"></i>
+    </button>
+    <img src="images/napdau.webp" alt="Nạp đầu 8,888K" class="promo-img" onclick="openModal('register')">
+</div>
+<!-- THANH ĐIỀU HƯỚNG CỐ ĐỊNH DƯỚI CÙNG -->
+<nav class="bottom-nav">
+    <a href="#" class="nav-item active">
+        <i class="fa-solid fa-house"></i>
+        <span>Trang Chủ</span>
+    </a>
+    <a href="#" class="nav-item promo-gift">
+        <i class="fa-solid fa-gift"></i>
+        <span>Khuyến Mãi</span>
+    </a>
+    <a href="#" class="nav-item">
+        <i class="fa-solid fa-mobile-screen-button"></i>
+        <span>Tải APP</span>
+    </a>
+    <a href="#" class="nav-item">
+        <i class="fa-solid fa-headset"></i>
+        <span>CSKH</span>
+    </a>
+    <a href="#" class="nav-item">
+        <i class="fa-solid fa-gamepad"></i>
+        <span>Chơi Thử</span>
+    </a>
+</nav>
+    </div>
+
+    <!-- MODAL ĐĂNG NHẬP / ĐĂNG KÝ -->
+<div class="modal-overlay" id="authModal">
+    <div class="modal-box auth-screen">
+        <!-- Nút quay lại góc trên trái -->
+        <button type="button" class="auth-back-btn" onclick="closeModal()" aria-label="Đóng">
+            <i class="fa-solid fa-chevron-left"></i>
+        </button>
+
+        <!-- Logo chính (Hình 3) & Đại sứ thương hiệu (Hình 4) -->
+        <div class="auth-brand">
+            <img src="images/logo.webp" alt="Logo" class="auth-logo-img">
+            <img src="images/img_dlzc_logo.webp" alt="Đại sứ thương hiệu" class="auth-ambassador-img">
+        </div>
+
+        <!-- Thanh chuyển đổi 2 giao diện Đăng Nhập / Đăng Ký -->
+        <div class="auth-tabs">
+            <button type="button" class="auth-tab active" id="tabLogin" onclick="switchTab('login')">Đăng Nhập</button>
+            <button type="button" class="auth-tab" id="tabRegister" onclick="switchTab('register')">Đăng Ký</button>
+        </div>
+
+        <form id="authForm" novalidate>
+            <!-- Tài khoản (6-20 ký tự) -->
+            <div class="auth-input-box">
+                <i class="fa-solid fa-user auth-icon"></i>
+                <span class="req-star">*</span>
+                <input type="text" id="username" placeholder="Nhập Số điện thoại/Tên tài khoản" minlength="6" maxlength="20" required>
+            </div>
+            <p class="auth-hint register-only" style="display: none;">
+                Lời nhắc: Tên tài khoản phải bao gồm ít nhất một chữ cái tiếng Anh, ví dụ: a123456
+            </p>
+
+            <!-- Mật khẩu (6-20 ký tự) -->
+            <div class="auth-input-box">
+                <i class="fa-solid fa-lock auth-icon"></i>
+                <span class="req-star">*</span>
+                <input type="password" id="password" placeholder="Mật khẩu" minlength="6" maxlength="20" required>
+                <i class="fa-solid fa-eye-slash toggle-pass" onclick="togglePassword()"></i>
+            </div>
+
+            <!-- Thanh độ mạnh mật khẩu (chỉ hiện ở Đăng Ký) -->
+            <div class="pass-strength register-only" style="display: none;">
+                <span>Độ mạnh mật khẩu</span>
+                <div class="strength-bars" id="strengthBars">
+                    <span></span><span></span><span></span><span></span>
+                </div>
+            </div>
+
+            <!-- Số điện thoại (10 số) - Hiện ở cả Đăng Nhập & Đăng Ký -->
+            <div class="auth-input-box phone-box" id="phoneField">
+                <div class="vn-prefix">
+                    <span class="vn-flag" aria-hidden="true"></span>
+                    <span>+84</span>
+                </div>
+                <span class="req-star">*</span>
+                <input type="tel" id="phone" placeholder="Nhập SĐT (10 số)" maxlength="10" inputmode="numeric" required>
+            </div>
+
+            <!-- Các trường riêng của giao diện Đăng Ký -->
+            <div id="registerFields" style="display: none;">
+                <div class="auth-input-box">
+                    <i class="fa-solid fa-user-check auth-icon"></i>
+                    <span class="req-star">*</span>
+                    <input type="text" id="fullname" placeholder="Vui lòng nhập Họ và Tên thật của bạn">
+                </div>
+                <p class="bank-note">Họ tên phải đúng với tên thẻ ngân hàng để rút tiền!</p>
+
+                <label class="auth-checkbox">
+                    <input type="checkbox" id="agreeTerms" checked>
+                    <span>Tôi trên 18 tuổi, đã đọc và đồng ý với <a href="#" class="terms-link">《Thỏa thuận đăng ký người dùng》</a></span>
+                </label>
+            </div>
+
+            <!-- Tùy chọn riêng của giao diện Đăng Nhập -->
+            <div id="loginFields">
+                <label class="auth-checkbox">
+                    <input type="checkbox" id="rememberMe" checked>
+                    <span>Ghi nhớ tài khoản mật khẩu</span>
+                </label>
+            </div>
+
+            <!-- Hiển thị thông báo lỗi ràng buộc -->
+            <p class="form-error" id="formError"></p>
+
+            <!-- Nút Submit chính -->
+            <button type="submit" class="auth-submit-btn" id="modalSubmitBtn">Đăng Nhập</button>
+        </form>
+
+        <!-- Liên kết hỗ trợ -->
+        <div class="auth-links" id="loginLinks">
+            <a href="#">Liên Hệ CSKH</a>
+            <a href="#">Chơi Thử</a>
+            <a href="#">Quên Mật Khẩu</a>
+        </div>
+        <div class="auth-links register-links" id="registerLinks" style="display: none;">
+            <a href="#">Liên Hệ CSKH</a>
+            <a href="#">Chơi Thử</a>
+        </div>
+
+        <!-- Đường kẻ chia Đăng Nhập Nhanh / Đăng Ký Ràng Buộc -->
+        <div class="auth-divider">
+            <span id="dividerText">Đăng Nhập Nhanh</span>
+        </div>
+
+        <!-- Phần cuối riêng của giao diện Đăng Nhập -->
+        <div id="loginFooterExtra">
+            <div class="quick-login-icons">
+                <button type="button" class="quick-circle-btn" aria-label="Quét khuôn mặt">
+                    <i class="fa-solid fa-expand" style="color: #f03a55;"></i>
+                </button>
+                <button type="button" class="quick-circle-btn" aria-label="Google">
+                    <i class="fa-brands fa-google" style="color: #ea4335;"></i>
+                </button>
+            </div>
+
+            <div class="app-download-banner">
+                <div class="app-circle"><i class="fa-brands fa-apple"></i></div>
+                <div class="app-banner-text">
+                    <strong>TẢI APP THAM GIA KHÔNG LO BỊ CHẶN</strong>
+                    <span>TIỆN LỢI - AN TOÀN - MƯỢT MÀ HƠN</span>
+                </div>
+                <div class="app-circle"><i class="fa-brands fa-android"></i></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <script src="script.js"></script>
+</body>
+</html>
